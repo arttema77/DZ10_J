@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: "9fK2mQ1xP7vL3sZ8aN6dR0tY4hG5jU2wQ8eC1rT7pM3kX9bV"
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:55432/cms
+    username: cms
+    password: cms
+
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/cms
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/cms
+    username: cms
+    password: cms
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/cms
