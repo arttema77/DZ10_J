@@ -24,8 +24,7 @@ public class AuthUserDetailsService implements UserDetailsService {
         return org.springframework.security.core.userdetails.User
                 .withUsername(u.getUsername())
                 .password(u.getPasswordHash())
-                // если у тебя role = ADMIN/USER без ROLE_ — оставь так:
-                .roles(u.getRole().name())
+                .authorities(u.getRole().name())
                 .build();
     }
 }

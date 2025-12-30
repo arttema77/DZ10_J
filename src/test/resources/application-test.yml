@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:55432/cms
+    username: cms
+    password: cms
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/cms
+

@@ -3,16 +3,13 @@ server:
 
 app:
   jwt:
-    secret: "9fK2mQ1xP7vL3sZ8aN6dR0tY4hG5jU2wQ8eC1rT7pM3kX9bV"
+    secret: ${JWT_SECRET:9fK2mQ1xP7vL3sZ8aN6dR0tY4hG5jU2wQ8eC1rT7pM3kX9bV}
 
 spring:
   datasource:
     url: jdbc:postgresql://localhost:55432/cms
     username: cms
     password: cms
-
-
-
   jpa:
     hibernate:
       ddl-auto: update
@@ -28,10 +25,18 @@ spring:
       on-profile: docker
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/cms
+    url: jdbc:postgresql://postgres:5432/cms
     username: cms
     password: cms
 
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
   data:
     mongodb:
-      uri: mongodb://localhost:27017/cms
+      uri: mongodb://mongo:27017/cms
+
+logging:
+  level:
+    org.springframework.security: DEBUG
